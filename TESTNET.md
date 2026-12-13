@@ -16,7 +16,7 @@ npm run dev
 
 The script runs contract tests, compiles WASM and deploys to testnet. Enter the returned contract ID in the UI; optionally set VITE_CONTRACT_ID in testnet/.env.local. Connect a funded Freighter testnet account. Amounts are in stroops (10,000,000 = 1 XLM); dates are UTC. Verify successful transactions by hash. Do not automatically retry an unknown transaction.
 
-Create a vault, allocate the complete target across milestones, sponsor it and release each milestone once as the maintainer. **Do not use real funds: incomplete funding has no refund yet, and milestone approval is maintainer-controlled.**
+Create a vault, allocate the complete target across milestones, sponsor it and release each milestone once as the maintainer. Choose a future deadline at creation. If funding is incomplete at expiry, each sponsor can withdraw their own contribution exactly once. Fully funded vaults are not refundable. **Do not use real funds: milestone approval is maintainer-controlled.**
 
 ## Outstanding limitations
 

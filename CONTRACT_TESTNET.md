@@ -1,6 +1,6 @@
 # Soroban escrow upgrade
 
-A maintainer must configure milestones whose amounts sum to the funding target before sponsorship. Sponsors transfer real tokens to escrow; only the maintainer may release a milestone once the full target is funded. This iteration does not implement refunds, deadlines, or independent milestone verification; do not use with real funds.
+A maintainer must configure milestones whose amounts sum to the funding target before sponsorship. Sponsors transfer real tokens to escrow; only the maintainer may release a milestone once the full target is funded. Incomplete funding is refundable by individual sponsors after the funding deadline. Independent milestone verification is not implemented; do not use with real funds.
 
 This change targets a fresh testnet deployment, not an in-place upgrade of existing state. Amounts are integers in the token's smallest units. Use trusted standard Stellar asset contracts only.
 
