@@ -1,87 +1,35 @@
 # Stellar Drip Vault
 
-Stellar Drip Vault is an open-source-ready MVP scaffold for milestone-based project funding on the Stellar ecosystem.
+Milestone-based funding for open-source projects on Stellar. Maintainers create a funding vault and allocate milestones. Sponsors escrow XLM, maintainers release funds only after full funding, and sponsors can reclaim their own deposits if a deadline expires before the target is met.
 
-It is designed for grant programs, hackathon demos, and open-source applications where you want a repo that already feels like a product, but still leaves room for contributors to build the real blockchain execution path.
+## Try the testnet application
 
-## What it does
+The Soroban contract supports real standard-token transfers and requires authorization for state-changing operations. The dedicated `testnet/` interface connects to Freighter, prepares and signs transactions, submits to Stellar testnet RPC, polls for confirmation, and reads contract state.
 
-- Lets maintainers publish a funding vault for an open-source project
-- Shows milestones, funding progress, and release readiness
-- Simulates sponsor deposits and milestone releases through a typed API
-- Includes a Soroban contract scaffold for future implementation
-- Ships with an open issue backlog for public contributors
+1. Install stable Rust, Node.js 22, Stellar CLI and Freighter.
+2. Create a fresh testnet-only identity: `stellar keys generate demo --network testnet --fund`.
+3. Deploy: `bash scripts/deploy-testnet.sh demo`.
+4. Start the UI: `cd testnet && npm install && npm run dev`.
+5. Connect a funded Freighter testnet wallet and enter the deployed contract ID.
 
-## What is intentionally unfinished
+See [TESTNET.md](TESTNET.md) for details. Use test XLM only. Amounts are stroops (10,000,000 = 1 XLM).
 
-- No real wallet authentication
-- No live Soroban transaction submission
-- No indexer or on-chain event reconciliation
-- No persistent database beyond seeded in-memory data
-- No production security, auth, rate limiting, or deployment hardening
+## Repository layout
 
-That makes this a strong application/demo repo without claiming more than it delivers.
+- `contracts/`: Soroban Rust implementation and lifecycle tests.
+- `testnet/`: dedicated testnet wallet interface.
+- `frontend/`, `backend/`: original local demo dashboard and API (not on-chain data).
+- `scripts/`: contract test and testnet deployment helpers.
+- `.github/workflows/`: automated verification and testnet smoke deployment.
 
-## Monorepo layout
+## Verification
 
-- `frontend`: React + Vite dashboard
-- `backend`: Express + TypeScript API with seeded data
-- `contracts`: Soroban Rust contract scaffold
-- `scripts`: placeholder deployment helpers
+Run `bash scripts/test-contract.sh` and `npm install --prefix testnet && npm run build --prefix testnet`. Review [GitHub Actions](https://github.com/Stellars-Works/stellar-vault/actions) for actual build results. Testnet smoke runs use fresh faucet-funded identities and record the contract ID and operation results in workflow logs; a queued or failed run is not deployment evidence.
 
-## Product concept
+## Contribution roadmap
 
-Each vault represents an open-source initiative. Supporters can back a vault, and maintainers can release milestone budgets once work is marked ready. Right now those actions are mocked locally, but the domain model matches a future Stellar implementation.
+Independent milestone approval, funding event indexing and a dashboard backed by contract state. Contributions should include tests or reproducible verification steps. Clearly distinguish local demo data, simulated reads and confirmed transactions.
 
-## API overview
+## Limitations
 
-- `GET /api/health`
-- `GET /api/config`
-- `GET /api/vaults`
-- `GET /api/vaults/:id`
-- `POST /api/vaults`
-- `POST /api/vaults/:id/sponsor`
-- `POST /api/vaults/:id/milestones/:milestoneId/release`
-- `GET /api/open-issues`
-
-## Local development
-
-Prerequisites:
-
-- Node.js 18+
-- npm 9+
-- Rust + Soroban CLI only if you want to extend the contract
-
-Install:
-
-```bash
-npm run install:all
-```
-
-Run the backend:
-
-```bash
-npm run dev:backend
-```
-
-Run the frontend:
-
-```bash
-npm run dev:frontend
-```
-
-## Why this repo is useful for open source
-
-- It has a clear product story
-- The codebase is separated into frontend, backend, and contract layers
-- It exposes obvious contribution seams for auth, indexing, contracts, tests, and deployment
-- The docs call out what is mocked vs. what needs real implementation
-
-## Suggested next steps
-
-1. Replace mocked sponsor and release actions with Freighter-signed Soroban calls.
-2. Add a persistent database and event indexer.
-3. Gate release actions behind maintainer auth.
-4. Add tests around API validation and UI workflows.
-5. Deploy a real contract and publish sample testnet transactions.
-
+Experimental testnet software, not audited or appropriate for mainnet funds. Long-lived state may require storage TTL maintenance and restoration. Milestone approval is controlled by the maintainer, not independently verified. Browser wallet end-to-end verification and a production deployment are not claimed.
